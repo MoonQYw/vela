@@ -3,7 +3,7 @@ import { AntdRegistry } from "@ant-design/nextjs-registry";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "ChatBI",
+  title: "Vela",
   description: "对话式商业智能平台",
 };
 

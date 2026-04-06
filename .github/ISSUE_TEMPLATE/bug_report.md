@@ -32,6 +32,6 @@ assignees: ""
 
 - OS: [e.g. macOS 15, Ubuntu 24.04]
 - Browser: [e.g. Chrome 130]
-- ChatBI Version: [e.g. 0.1.0]
+- Vela Version: [e.g. 0.1.0]
 - Python: [e.g. 3.11]
 - Node.js: [e.g. 18.x]

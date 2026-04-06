@@ -48,7 +48,7 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     <Layout style={{ minHeight: "100vh" }}>
       <Sider width={240} theme="light" style={{ borderRight: `1px solid ${themeToken.colorBorderSecondary}` }}>
         <div style={{ padding: "16px", borderBottom: `1px solid ${themeToken.colorBorderSecondary}` }}>
-          <Text strong style={{ fontSize: 18 }}>ChatBI</Text>
+          <Text strong style={{ fontSize: 18 }}>Vela</Text>
         </div>
         <div style={{ padding: "12px 16px" }}>
           <Button

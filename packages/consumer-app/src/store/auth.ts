@@ -16,6 +16,6 @@ export const useAuthStore = create<AuthState>()(
       setTokens: (access, refresh) => set({ token: access, refreshToken: refresh }),
       logout: () => set({ token: null, refreshToken: null }),
     }),
-    { name: "chatbi-auth" }
+    { name: "vela-auth" }
   )
 );

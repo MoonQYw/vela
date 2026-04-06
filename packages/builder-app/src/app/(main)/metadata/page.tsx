@@ -3,7 +3,7 @@
 import React from "react";
 import { Table, Typography, Input, Tag } from "antd";
 import { useRouter } from "next/navigation";
-import { useTableMetadata } from "@chatbi/api-client";
+import { useTableMetadata } from "@vela/api-client";
 
 export default function MetadataPage() {
   const router = useRouter();

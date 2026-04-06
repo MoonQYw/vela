@@ -18,13 +18,13 @@ jobs:
       postgres:
         image: pgvector/pgvector:pg16
         env:
-          POSTGRES_USER: chatbi
-          POSTGRES_PASSWORD: chatbi_test
-          POSTGRES_DB: chatbi_test
+          POSTGRES_USER: vela
+          POSTGRES_PASSWORD: vela_test
+          POSTGRES_DB: vela_test
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U chatbi"
+          --health-cmd "pg_isready -U vela"
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
@@ -38,10 +38,10 @@ jobs:
           --health-timeout 3s
           --health-retries 5
     env:
-      CHATBI_DATABASE_URL: postgresql+asyncpg://chatbi:chatbi_test@localhost:5432/chatbi_test
-      CHATBI_DATABASE_SYNC_URL: postgresql://chatbi:chatbi_test@localhost:5432/chatbi_test
-      CHATBI_REDIS_URL: redis://localhost:6379/0
-      CHATBI_JWT_SECRET: ci-test-secret
+      VELA_DATABASE_URL: postgresql+asyncpg://vela:vela_test@localhost:5432/vela_test
+      VELA_DATABASE_SYNC_URL: postgresql://vela:vela_test@localhost:5432/vela_test
+      VELA_REDIS_URL: redis://localhost:6379/0
+      VELA_JWT_SECRET: ci-test-secret
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -81,4 +81,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build backend image
-        run: docker build -t chatbi-server:ci ./server
+        run: docker build -t vela-server:ci ./server

@@ -3,7 +3,7 @@
 import React from "react";
 import { Card, Typography, Form, Input, Table, Button, message } from "antd";
 import { useParams } from "next/navigation";
-import { apiClient } from "@chatbi/api-client";
+import { apiClient } from "@vela/api-client";
 
 export default function TableDetailPage() {
   const params = useParams();

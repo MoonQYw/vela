@@ -3,7 +3,7 @@
 import React from "react";
 import { Table, Button, Typography, Modal, Form, Input, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
-import { useSQLExamples, apiClient } from "@chatbi/api-client";
+import { useSQLExamples, apiClient } from "@vela/api-client";
 
 export default function SQLExamplesPage() {
   const { data, isLoading, refetch } = useSQLExamples();

@@ -4,7 +4,7 @@ import React from "react";
 import { Table, Button, Typography, Modal, Form, Input, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
-import { usePromptTemplates, apiClient } from "@chatbi/api-client";
+import { usePromptTemplates, apiClient } from "@vela/api-client";
 
 export default function PromptsPage() {
   const router = useRouter();

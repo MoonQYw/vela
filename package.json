@@ -1,9 +1,9 @@
 {
-  "name": "chatbi",
+  "name": "vela",
   "private": true,
   "scripts": {
-    "dev:consumer": "turbo run dev --filter=@chatbi/consumer-app",
-    "dev:builder": "turbo run dev --filter=@chatbi/builder-app",
+    "dev:consumer": "turbo run dev --filter=@vela/consumer-app",
+    "dev:builder": "turbo run dev --filter=@vela/builder-app",
     "dev": "turbo run dev",
     "build": "turbo run build",
     "lint": "turbo run lint",

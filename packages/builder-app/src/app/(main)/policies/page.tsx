@@ -3,7 +3,7 @@
 import React from "react";
 import { Table, Button, Typography, Modal, Form, Input, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
-import { usePolicies, apiClient } from "@chatbi/api-client";
+import { usePolicies, apiClient } from "@vela/api-client";
 
 export default function PoliciesPage() {
   const { data, isLoading, refetch } = usePolicies();

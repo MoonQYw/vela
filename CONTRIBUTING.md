@@ -1,6 +1,6 @@
-# Contributing to ChatBI
+# Contributing to Vela
 
-感谢你对 ChatBI 的关注！以下指南帮助你快速参与贡献。
+感谢你对 Vela 的关注！以下指南帮助你快速参与贡献。
 
 ## 开发环境搭建
 
@@ -34,7 +34,7 @@ pnpm dev:consumer   # → http://localhost:3000
 pnpm dev:builder    # → http://localhost:3001
 ```
 
-**默认账号**：`admin@chatbi.com` / `admin123`（DEBUG 模式下自动创建）
+**默认账号**：`admin@vela.dev` / `admin123`（DEBUG 模式下自动创建）
 
 ## 代码规范
 
@@ -48,7 +48,7 @@ pnpm dev:builder    # → http://localhost:3001
 
 - 遵循项目现有的 Ant Design + Next.js App Router 模式
 - 共享组件放在 `packages/ui/`
-- API 调用通过 `@chatbi/api-client` 的 hooks
+- API 调用通过 `@vela/api-client` 的 hooks
 
 ## 提交 PR 流程
 

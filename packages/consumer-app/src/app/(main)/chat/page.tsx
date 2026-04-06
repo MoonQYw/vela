@@ -11,8 +11,8 @@ import {
   EditOutlined,
   ReloadOutlined,
 } from "@ant-design/icons";
-import { ChatMessage, SQLViewer, DataTable, CanonicalTextEditor, ChartRenderer } from "@chatbi/ui";
-import { apiClient, sseClient } from "@chatbi/api-client";
+import { ChatMessage, SQLViewer, DataTable, CanonicalTextEditor, ChartRenderer } from "@vela/ui";
+import { apiClient, sseClient } from "@vela/api-client";
 import { useChatStore } from "@/store/chat";
 import { useAuthStore } from "@/store/auth";
 
@@ -171,7 +171,7 @@ export default function ChatPage() {
       <div style={{ flex: 1, overflow: "auto", padding: "16px 24px" }}>
         {messages.length === 0 && (
           <div style={{ textAlign: "center", marginTop: 80, color: "#999" }}>
-            <h2>欢迎使用 ChatBI</h2>
+            <h2>欢迎使用 Vela</h2>
             <p style={{ marginBottom: 24 }}>输入你的数据问题，或点击下方推荐问题开始</p>
             {suggestions.length > 0 && (
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 8 }}>

@@ -4,7 +4,7 @@ import React from "react";
 import { List, Typography, Card, Empty } from "antd";
 import { MessageOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
-import { useConversations } from "@chatbi/api-client";
+import { useConversations } from "@vela/api-client";
 import { useChatStore } from "@/store/chat";
 
 const { Text } = Typography;

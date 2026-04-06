@@ -1,7 +1,7 @@
 [project]
-name = "chatbi-server"
+name = "vela-server"
 version = "0.1.0"
-description = "ChatBI - Conversational Business Intelligence Platform"
+description = "Vela — Conversational Business Intelligence Platform"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",

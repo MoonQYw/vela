@@ -4,7 +4,7 @@ import React from "react";
 import { Table, Button, Typography, Modal, Form, Input, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
-import { useEvaluationSets, apiClient } from "@chatbi/api-client";
+import { useEvaluationSets, apiClient } from "@vela/api-client";
 
 export default function EvaluationPage() {
   const router = useRouter();

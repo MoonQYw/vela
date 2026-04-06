@@ -60,7 +60,7 @@ export default function BuilderLayout({ children }: { children: React.ReactNode 
     <Layout style={{ minHeight: "100vh" }}>
       <Sider width={220} theme="light" style={{ borderRight: `1px solid ${token.colorBorderSecondary}` }}>
         <div style={{ padding: "16px 20px", borderBottom: `1px solid ${token.colorBorderSecondary}` }}>
-          <Text strong style={{ fontSize: 16 }}>ChatBI Builder</Text>
+          <Text strong style={{ fontSize: 16 }}>Vela Builder</Text>
         </div>
         <Menu
           mode="inline"

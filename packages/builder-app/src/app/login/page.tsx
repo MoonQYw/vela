@@ -5,8 +5,8 @@ import { Card, Form, Input, Button, Typography, message } from "antd";
 import { UserOutlined, LockOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/auth";
-import { apiClient, setAuthToken } from "@chatbi/api-client";
-import type { TokenResponse } from "@chatbi/api-client";
+import { apiClient, setAuthToken } from "@vela/api-client";
+import type { TokenResponse } from "@vela/api-client";
 
 const { Title } = Typography;
 
@@ -32,7 +32,7 @@ export default function LoginPage() {
   return (
     <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh", background: "#f0f2f5" }}>
       <Card style={{ width: 400 }}>
-        <Title level={3} style={{ textAlign: "center", marginBottom: 32 }}>ChatBI Builder</Title>
+        <Title level={3} style={{ textAlign: "center", marginBottom: 32 }}>Vela Builder</Title>
         <Form onFinish={onFinish} size="large">
           <Form.Item name="email" rules={[{ required: true, message: "请输入邮箱" }]}>
             <Input prefix={<UserOutlined />} placeholder="邮箱" />

@@ -4,7 +4,7 @@ import React from "react";
 import { Card, Typography, Descriptions, Button, Space, message } from "antd";
 import { SyncOutlined, ApiOutlined } from "@ant-design/icons";
 import { useParams } from "next/navigation";
-import { apiClient } from "@chatbi/api-client";
+import { apiClient } from "@vela/api-client";
 
 export default function DatasourceDetailPage() {
   const params = useParams();

@@ -4,7 +4,7 @@ import React from "react";
 import { Table, Button, Typography, Tag, Space } from "antd";
 import { PlusOutlined, SyncOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
-import { useDatasources } from "@chatbi/api-client";
+import { useDatasources } from "@vela/api-client";
 
 export default function DatasourcesPage() {
   const router = useRouter();

@@ -4,7 +4,7 @@ import React from "react";
 import { Card, Typography, Table, Button, Modal, Form, Input, message } from "antd";
 import { PlusOutlined, PlayCircleOutlined } from "@ant-design/icons";
 import { useParams } from "next/navigation";
-import { apiClient, useEvaluationRuns } from "@chatbi/api-client";
+import { apiClient, useEvaluationRuns } from "@vela/api-client";
 
 export default function EvaluationDetailPage() {
   const params = useParams();

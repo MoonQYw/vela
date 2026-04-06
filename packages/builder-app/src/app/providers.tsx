@@ -4,7 +4,7 @@ import React, { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ConfigProvider, App as AntdApp, theme } from "antd";
 import zhCN from "antd/locale/zh_CN";
-import { setAuthToken, setRefreshToken, onTokenRefreshed } from "@chatbi/api-client";
+import { setAuthToken, setRefreshToken, onTokenRefreshed } from "@vela/api-client";
 import { useAuthStore } from "@/store/auth";
 
 function AuthSync({ children }: { children: React.ReactNode }) {

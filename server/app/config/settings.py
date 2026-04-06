@@ -2,23 +2,23 @@ from pydantic_settings import BaseSettings
 
 
 class Settings(BaseSettings):
-    model_config = {"env_prefix": "CHATBI_", "env_file": ".env"}
+    model_config = {"env_prefix": "VELA_", "env_file": ".env"}
 
-    APP_NAME: str = "ChatBI"
+    APP_NAME: str = "Vela"
     DEBUG: bool = True
 
     # PostgreSQL
-    DATABASE_URL: str = "postgresql+asyncpg://chatbi:chatbi_dev@localhost:5432/chatbi"
-    DATABASE_SYNC_URL: str = "postgresql://chatbi:chatbi_dev@localhost:5432/chatbi"
+    DATABASE_URL: str = "postgresql+asyncpg://vela:vela_dev@localhost:5432/vela"
+    DATABASE_SYNC_URL: str = "postgresql://vela:vela_dev@localhost:5432/vela"
 
     # Redis
     REDIS_URL: str = "redis://localhost:6379/0"
 
     # MinIO / S3
     S3_ENDPOINT: str = "http://localhost:9000"
-    S3_ACCESS_KEY: str = "chatbi"
-    S3_SECRET_KEY: str = "chatbi_dev"
-    S3_BUCKET: str = "chatbi"
+    S3_ACCESS_KEY: str = "vela"
+    S3_SECRET_KEY: str = "vela_dev"
+    S3_BUCKET: str = "vela"
 
     # JWT
     JWT_SECRET: str = "change-me-in-production"

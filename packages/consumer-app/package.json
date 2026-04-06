@@ -1,5 +1,5 @@
 {
-  "name": "@chatbi/consumer-app",
+  "name": "@vela/consumer-app",
   "version": "0.0.1",
   "private": true,
   "scripts": {
@@ -10,8 +10,8 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@chatbi/ui": "workspace:*",
-    "@chatbi/api-client": "workspace:*",
+    "@vela/ui": "workspace:*",
+    "@vela/api-client": "workspace:*",
     "@tanstack/react-query": "^5.62.0",
     "antd": "^5.22.0",
     "@ant-design/icons": "^5.5.0",

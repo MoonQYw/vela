@@ -17,7 +17,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { useParams } from "next/navigation";
-import { apiClient, useSemanticModel } from "@chatbi/api-client";
+import { apiClient, useSemanticModel } from "@vela/api-client";
 
 export default function SemanticLayerEditorPage() {
   const params = useParams();

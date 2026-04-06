@@ -4,7 +4,7 @@ import React from "react";
 import { Table, Button, Typography, Tag, Space } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
-import { useSemanticModels } from "@chatbi/api-client";
+import { useSemanticModels } from "@vela/api-client";
 
 export default function SemanticLayerPage() {
   const router = useRouter();

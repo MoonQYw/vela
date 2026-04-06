@@ -1,4 +1,4 @@
-# ChatBI 系统架构设计
+# Vela 系统架构设计
 
 > 版本：v0.4 | 更新日期：2026-04-05
 >
@@ -26,7 +26,7 @@
                           │ REST / SSE
                           ▼
 ┌────────────────────────────────────────────────────────────────────┐
-│                      中间件链 (ChatBIMiddlewareChain)                │
+│                      中间件链 (VelaMiddlewareChain)                │
 │                                                                    │
 │   ① JWT 认证 (FastAPI Depends)     ④ 输入护栏 (input_guardrail.py)  │
 │   ② 租户隔离 (FastAPI Depends)     ⑦ 请求限流 (rate_limit.py)      │
@@ -119,7 +119,7 @@
 | 图表可视化 | **echarts-for-react** + **echarts** | ChartRenderer 组件 |
 | 状态管理 | **Zustand** (persist middleware) | auth store / chat store |
 | 请求层 | **@tanstack/react-query v5** | 缓存 + 自动刷新 |
-| API 客户端 | **自研 @chatbi/api-client** | fetch 封装 + SSE + 类型定义 + React Query hooks |
+| API 客户端 | **自研 @vela/api-client** | fetch 封装 + SSE + 类型定义 + React Query hooks |
 
 前端 Monorepo 实际结构：
 
@@ -491,12 +491,12 @@ const [queryClient] = React.useState(
 ## 5. 后端目录结构（实际）
 
 ```
-chatbi/server/
+vela/server/
 ├── app/
 │   ├── main.py                    # FastAPI 入口 + CORS + 中间件注册
 │   ├── database.py                # AsyncSession + engine 配置
 │   ├── config/
-│   │   └── settings.py            # pydantic-settings 配置 (env_prefix=CHATBI_)
+│   │   └── settings.py            # pydantic-settings 配置 (env_prefix=VELA_)
 │   │
 │   ├── api/
 │   │   ├── auth/routes.py         # login / register / refresh
@@ -569,16 +569,16 @@ services:
 
 ### 7.2 配置管理
 
-所有配置通过环境变量注入（前缀 `CHATBI_`），支持 `.env` 文件：
+所有配置通过环境变量注入（前缀 `VELA_`），支持 `.env` 文件：
 
 | 变量 | 默认值 | 说明 |
 |------|--------|------|
-| `CHATBI_DATABASE_URL` | `postgresql+asyncpg://...` | 主数据库 |
-| `CHATBI_REDIS_URL` | `redis://localhost:6379/0` | Redis |
-| `CHATBI_JWT_SECRET` | `change-me-in-production` | ⚠️ 必须在生产环境修改 |
-| `CHATBI_DEFAULT_LLM_MODEL` | `deepseek/deepseek-chat` | 默认 LLM |
-| `CHATBI_EMBEDDING_MODEL` | `BAAI/bge-m3` | Embedding 模型 |
-| `CHATBI_RATE_LIMIT_RPM` | `60` | 每用户每分钟请求数 |
+| `VELA_DATABASE_URL` | `postgresql+asyncpg://...` | 主数据库 |
+| `VELA_REDIS_URL` | `redis://localhost:6379/0` | Redis |
+| `VELA_JWT_SECRET` | `change-me-in-production` | ⚠️ 必须在生产环境修改 |
+| `VELA_DEFAULT_LLM_MODEL` | `deepseek/deepseek-chat` | 默认 LLM |
+| `VELA_EMBEDDING_MODEL` | `BAAI/bge-m3` | Embedding 模型 |
+| `VELA_RATE_LIMIT_RPM` | `60` | 每用户每分钟请求数 |
 
 ---
 
@@ -592,7 +592,7 @@ services:
 | ~~数据源密码明文返回 API~~ | `_mask_connection_config()` 脱敏 |
 | ~~多轮对话 history 未传入~~ | chat API 加载 conversation history |
 | ~~SQL 生成/执行失败无修复~~ | `repair_sql()` 自修复循环（最多 2 次） |
-| ~~中间件 guardrail/rate_limit 未接入~~ | 集成到 `ChatBIMiddlewareChain` |
+| ~~中间件 guardrail/rate_limit 未接入~~ | 集成到 `VelaMiddlewareChain` |
 | ~~ChartRenderer 未使用~~ | 接入聊天页面 + 自动推荐图表 |
 | ~~反馈链路断裂~~ | 聊天页面 👍/👎 按钮 + feedback API |
 | ~~LangFuse 未接入~~ | `tracing.py` 集成到 LLM Gateway |

@@ -3,7 +3,7 @@
 import React from "react";
 import { Table, Button, Typography, Modal, Form, Input, Switch, Card, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
-import { useRoles, apiClient } from "@chatbi/api-client";
+import { useRoles, apiClient } from "@vela/api-client";
 
 const ALL_PERMISSIONS = [
   "manage_users", "manage_roles", "manage_datasources", "semantic_layer",

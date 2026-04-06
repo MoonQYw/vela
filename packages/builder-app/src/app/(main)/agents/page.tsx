@@ -4,7 +4,7 @@ import React from "react";
 import { Table, Button, Typography, Tag } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
-import { useAgents } from "@chatbi/api-client";
+import { useAgents } from "@vela/api-client";
 
 export default function AgentsPage() {
   const router = useRouter();

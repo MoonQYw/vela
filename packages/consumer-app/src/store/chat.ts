@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { CanonicalText, QueryResult, ChartConfig } from "@chatbi/api-client";
+import type { CanonicalText, QueryResult, ChartConfig } from "@vela/api-client";
 
 interface ChatMessage {
   id: string;

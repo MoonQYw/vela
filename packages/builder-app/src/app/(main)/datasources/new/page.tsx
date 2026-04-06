@@ -3,7 +3,7 @@
 import React from "react";
 import { Card, Form, Input, Select, Button, Typography, message } from "antd";
 import { useRouter } from "next/navigation";
-import { useCreateDatasource } from "@chatbi/api-client";
+import { useCreateDatasource } from "@vela/api-client";
 
 export default function NewDatasourcePage() {
   const router = useRouter();

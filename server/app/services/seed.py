@@ -128,11 +128,11 @@ async def seed_database():
         if not existing:
             session.add(Role(id=admin_role_id, tenant_id=TENANT_ID, name="super_admin", permissions={"*": True}))
 
-        # Admin User (admin@chatbi.com / admin123)
+        # Admin User (admin@vela.dev / admin123)
         existing = (await session.execute(select(User).where(User.id == ADMIN_ID))).scalar_one_or_none()
         if not existing:
             session.add(User(
-                id=ADMIN_ID, tenant_id=TENANT_ID, email="admin@chatbi.com",
+                id=ADMIN_ID, tenant_id=TENANT_ID, email="admin@vela.dev",
                 name="Admin", password_hash=hash_password("admin123"),
             ))
             session.add(UserRole(user_id=ADMIN_ID, role_id=admin_role_id))

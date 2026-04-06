@@ -18,7 +18,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { useParams } from "next/navigation";
-import { useAgent, apiClient } from "@chatbi/api-client";
+import { useAgent, apiClient } from "@vela/api-client";
 
 const NODE_TYPES_PALETTE = [
   { type: "llm_call", label: "LLM 调用", color: "#1677ff" },

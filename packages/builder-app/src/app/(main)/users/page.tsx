@@ -3,7 +3,7 @@
 import React from "react";
 import { Table, Button, Typography, Modal, Form, Input, Tag, message } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
-import { useUsers, apiClient } from "@chatbi/api-client";
+import { useUsers, apiClient } from "@vela/api-client";
 
 export default function UsersPage() {
   const { data, isLoading, refetch } = useUsers();

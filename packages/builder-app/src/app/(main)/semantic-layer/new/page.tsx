@@ -3,7 +3,7 @@
 import React from "react";
 import { Card, Form, Input, Select, Button, Typography, message } from "antd";
 import { useRouter } from "next/navigation";
-import { apiClient, useDatasources } from "@chatbi/api-client";
+import { apiClient, useDatasources } from "@vela/api-client";
 
 export default function NewSemanticModelPage() {
   const router = useRouter();

@@ -21,7 +21,7 @@ from app.middleware.output_guardrail import check_output_safety
 from app.middleware.rate_limit import check_rate_limit
 
 
-class ChatBIMiddlewareChain(BaseHTTPMiddleware):
+class VelaMiddlewareChain(BaseHTTPMiddleware):
     """Single middleware that orchestrates the 10-step chain."""
 
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:

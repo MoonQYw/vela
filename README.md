@@ -1,10 +1,10 @@
 <div align="center">
 
-# ChatBI
+# Vela
 
 **对话式商业智能平台 — 自然语言提问，即刻获取数据洞察**
 
-[![CI](https://github.com/user/chatbi/actions/workflows/ci.yml/badge.svg)](https://github.com/user/chatbi/actions/workflows/ci.yml)
+[![CI](https://github.com/user/vela/actions/workflows/ci.yml/badge.svg)](https://github.com/user/vela/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11+-green.svg)](https://python.org)
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org)
@@ -18,7 +18,7 @@
 
 ## 产品简介
 
-ChatBI 是一款面向企业的对话式 BI 平台。业务用户通过自然语言提问获取数据洞察，数据工程师通过语义层建模与可视化画布编排 NL2SQL Agent 管线。
+Vela 是一款面向企业的对话式 BI 平台。业务用户通过自然语言提问获取数据洞察，数据工程师通过语义层建模与可视化画布编排 NL2SQL Agent 管线。
 
 融合业界最佳实践：
 - **WrenAI** 的语义层驱动理念 — 指标/JOIN/计算字段由引擎确定性展开，而非依赖 LLM 猜测
@@ -98,7 +98,7 @@ uvicorn app.main:app --reload --port 8000
 
 The server auto-seeds a demo tenant and admin user on first boot.
 
-**Login credentials:** `admin@chatbi.com` / `admin123`
+**Login credentials:** `admin@vela.dev` / `admin123`
 
 ### 3. Start frontend
 
@@ -111,7 +111,7 @@ pnpm dev:builder    # → http://localhost:3001
 ## 项目结构 (已实现)
 
 ```
-chatbi/
+vela/
 ├── docs/                      # 产品 & 架构文档
 │   ├── PRD.md
 │   └── ARCHITECTURE.md
@@ -158,7 +158,7 @@ chatbi/
 
 ## English
 
-ChatBI is a conversational Business Intelligence platform for enterprises. Business users ask questions in natural language to get data insights; data engineers model semantic layers and orchestrate NL2SQL Agent pipelines through visual canvases.
+Vela is a conversational Business Intelligence platform for enterprises. Business users ask questions in natural language to get data insights; data engineers model semantic layers and orchestrate NL2SQL Agent pipelines through visual canvases.
 
 ### Key Features
 

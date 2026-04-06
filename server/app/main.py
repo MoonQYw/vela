@@ -10,7 +10,7 @@ from app.config.settings import settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    logger.info("ChatBI server starting up...")
+    logger.info("Vela server starting up...")
     if settings.DEBUG:
         try:
             from app.services.seed import seed_database
@@ -19,7 +19,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         except Exception as e:
             logger.warning(f"Seed skipped: {e}")
     yield
-    logger.info("ChatBI server shutting down...")
+    logger.info("Vela server shutting down...")
 
 
 app = FastAPI(
@@ -36,9 +36,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-from app.middleware.chain import ChatBIMiddlewareChain  # noqa: E402
+from app.middleware.chain import VelaMiddlewareChain  # noqa: E402
 
-app.add_middleware(ChatBIMiddlewareChain)
+app.add_middleware(VelaMiddlewareChain)
 
 # --- API Routers ---
 from app.api.auth import router as auth_router  # noqa: E402
