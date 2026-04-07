@@ -1,0 +1,397 @@
+/* ===== Agent Editor — Dify-inspired styles ===== */
+
+/* ---------- Layout ---------- */
+.agent-editor {
+  height: calc(100vh - 48px);
+  margin: -24px;
+  display: flex;
+  flex-direction: column;
+  background: #f7f8fa;
+  overflow: hidden;
+}
+
+/* ---------- Top Toolbar ---------- */
+.agent-editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 20px;
+  background: #fff;
+  border-bottom: 1px solid #e8e8ed;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.agent-editor-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.agent-editor-toolbar-left .back-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667085;
+  transition: all 0.2s;
+}
+.agent-editor-toolbar-left .back-btn:hover {
+  background: #f2f4f7;
+  color: #344054;
+}
+
+.agent-editor-toolbar-left .agent-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #101828;
+  margin: 0;
+  line-height: 1;
+}
+.agent-editor-toolbar-left .agent-type-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f0f5ff;
+  color: #2f54eb;
+  font-weight: 500;
+}
+
+.agent-editor-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Canvas Container ---------- */
+.agent-editor-canvas {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- React Flow overrides ---------- */
+.agent-editor-canvas .react-flow__background {
+  background: #f7f8fa;
+}
+.agent-editor-canvas .react-flow__edge-path {
+  stroke: #94a3b8;
+  stroke-width: 1.5;
+}
+.agent-editor-canvas .react-flow__edge.selected .react-flow__edge-path,
+.agent-editor-canvas .react-flow__edge:hover .react-flow__edge-path {
+  stroke: #6366f1;
+  stroke-width: 2;
+}
+.agent-editor-canvas .react-flow__edge-text {
+  font-size: 11px;
+}
+.agent-editor-canvas .react-flow__edge-textbg {
+  fill: #fff;
+  rx: 4;
+}
+.agent-editor-canvas .react-flow__edge {
+  cursor: pointer;
+}
+.agent-editor-canvas .react-flow__edge .react-flow__edge-interaction {
+  stroke-width: 20px;
+}
+.agent-editor-canvas .react-flow__controls {
+  bottom: 16px;
+  left: 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid #e8e8ed;
+  overflow: hidden;
+}
+.agent-editor-canvas .react-flow__controls-button {
+  border: none;
+  border-bottom: 1px solid #f0f0f0;
+  width: 32px;
+  height: 32px;
+}
+.agent-editor-canvas .react-flow__controls-button:last-child {
+  border-bottom: none;
+}
+.agent-editor-canvas .react-flow__minimap {
+  bottom: 16px;
+  left: 56px;
+  right: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border: 1px solid #e8e8ed;
+  overflow: hidden;
+}
+.agent-editor-canvas .react-flow__handle {
+  width: 8px;
+  height: 8px;
+  border: 2px solid #94a3b8;
+  background: #fff;
+  transition: all 0.15s;
+}
+.agent-editor-canvas .react-flow__handle:hover {
+  border-color: #6366f1;
+  background: #6366f1;
+  transform: scale(1.3);
+}
+
+/* ---------- Custom Node Card ---------- */
+.vela-node-card {
+  min-width: 200px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e8e8ed;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  overflow: hidden;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  cursor: pointer;
+}
+.vela-node-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.react-flow__node.selected .vela-node-card {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99,102,241,0.2), 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.vela-node-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #f0f0f3;
+}
+
+.vela-node-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.vela-node-info {
+  flex: 1;
+  min-width: 0;
+}
+.vela-node-info .node-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #101828;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vela-node-info .node-type {
+  font-size: 11px;
+  color: #667085;
+  line-height: 1.3;
+  margin-top: 1px;
+}
+
+.vela-node-body {
+  padding: 8px 14px 10px;
+  font-size: 11px;
+  color: #98a2b3;
+  display: flex;
+  gap: 12px;
+}
+.vela-node-body .meta-item {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* ---------- Node Palette Panel ---------- */
+.node-palette {
+  width: 220px;
+}
+
+.node-palette-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e8e8ed;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+.node-palette-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #344054;
+}
+.node-palette-header .hint {
+  font-size: 11px;
+  font-weight: 400;
+  color: #98a2b3;
+}
+
+.node-palette-list {
+  padding: 0 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.node-palette-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+.node-palette-item:hover {
+  background: #f5f5ff;
+}
+.node-palette-item:active {
+  background: #ede9fe;
+}
+
+.node-palette-item .palette-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.node-palette-item .palette-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.node-palette-item .palette-text .palette-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #344054;
+  line-height: 1.4;
+}
+.node-palette-item .palette-text .palette-desc {
+  display: block;
+  font-size: 11px;
+  color: #98a2b3;
+  line-height: 1.3;
+}
+
+/* ---------- Config Drawer ---------- */
+.config-drawer .ant-drawer-header {
+  border-bottom: 1px solid #f0f0f3;
+}
+.config-drawer .ant-drawer-body {
+  padding: 20px 24px;
+}
+.config-drawer .drawer-node-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f3;
+}
+.config-drawer .drawer-node-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+}
+.config-drawer .drawer-node-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #101828;
+}
+.config-drawer .drawer-node-type {
+  font-size: 12px;
+  color: #667085;
+}
+
+/* ---------- Toolbar Buttons ---------- */
+.toolbar-btn {
+  height: 34px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+}
+.toolbar-btn-save {
+  background: #6366f1;
+  border-color: #6366f1;
+}
+.toolbar-btn-save:hover {
+  background: #4f46e5 !important;
+  border-color: #4f46e5 !important;
+}
+
+/* ---------- Auto-layout button in canvas ---------- */
+.auto-layout-bar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid #e8e8ed;
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.auto-layout-bar .layout-btn {
+  height: 30px;
+  border-radius: 7px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  color: #344054;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.auto-layout-bar .layout-btn:hover {
+  background: #f5f5ff;
+  color: #6366f1;
+}
+.auto-layout-bar .layout-btn:active {
+  background: #ede9fe;
+}
+.auto-layout-bar .layout-divider {
+  width: 1px;
+  height: 18px;
+  background: #e8e8ed;
+}

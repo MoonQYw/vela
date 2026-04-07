@@ -80,3 +80,27 @@ async def search_sql_examples(
         {"emb": str(query_emb), "tid": str(tenant_id), "k": top_k},
     )
     return [dict(row._mapping) for row in result.fetchall()]
+
+
+async def search_knowledge_chunks(
+    session: AsyncSession,
+    query: str,
+    tenant_id: uuid.UUID,
+    top_k: int = 5,
+) -> list[dict[str, Any]]:
+    """Vector search over knowledge document chunks."""
+    query_emb = await embed_text(query)
+    result = await session.execute(
+        text("""
+            SELECT kc.id, kc.content, kc.chunk_index,
+                   kd.title AS document_title,
+                   1 - (kc.content_embedding <=> :emb::vector) AS score
+            FROM knowledge_chunks kc
+            JOIN knowledge_documents kd ON kc.document_id = kd.id
+            WHERE kd.tenant_id = :tid AND kc.content_embedding IS NOT NULL
+            ORDER BY kc.content_embedding <=> :emb::vector
+            LIMIT :k
+        """),
+        {"emb": str(query_emb), "tid": str(tenant_id), "k": top_k},
+    )
+    return [dict(row._mapping) for row in result.fetchall()]

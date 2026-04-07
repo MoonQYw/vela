@@ -11,6 +11,7 @@ import type {
   SemanticModel,
   Agent,
   AgentCreate,
+  AgentVersionList,
   PromptTemplate,
   SQLExample,
   EvaluationSet,
@@ -122,6 +123,55 @@ export function useCreateAgent() {
   return useMutation({
     mutationFn: (data: AgentCreate) => apiClient.post<Agent>("/api/builder/agents", data),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["agents"] }),
+  });
+}
+
+export function useSetDefaultAgent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (agentId: string) =>
+      apiClient.put<{ status: string; default_agent_id: string }>(
+        `/api/builder/agents/${agentId}/set-default`
+      ),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["agents"] }),
+  });
+}
+
+export function useAgentVersions(agentId: string | undefined) {
+  return useQuery({
+    queryKey: ["agent-versions", agentId],
+    queryFn: () => apiClient.get<AgentVersionList>(`/api/builder/agents/${agentId}/versions`),
+    enabled: !!agentId,
+  });
+}
+
+export function usePublishAgent() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (agentId: string) =>
+      apiClient.post<{ status: string; published_version: number }>(
+        `/api/builder/agents/${agentId}/publish`
+      ),
+    onSuccess: (_data, agentId) => {
+      qc.invalidateQueries({ queryKey: ["agents"] });
+      qc.invalidateQueries({ queryKey: ["agent", agentId] });
+      qc.invalidateQueries({ queryKey: ["agent-versions", agentId] });
+    },
+  });
+}
+
+export function useRollbackAgentVersion() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ agentId, version }: { agentId: string; version: number }) =>
+      apiClient.post<{ status: string; new_version: number }>(
+        `/api/builder/agents/${agentId}/versions/${version}/rollback`
+      ),
+    onSuccess: (_data, { agentId }) => {
+      qc.invalidateQueries({ queryKey: ["agents"] });
+      qc.invalidateQueries({ queryKey: ["agent", agentId] });
+      qc.invalidateQueries({ queryKey: ["agent-versions", agentId] });
+    },
   });
 }
 

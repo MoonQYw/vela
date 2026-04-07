@@ -20,17 +20,18 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
   const router = useRouter();
   const pathname = usePathname();
   const token = useAuthStore((s) => s.token);
+  const hasHydrated = useAuthStore((s) => s._hasHydrated);
   const logout = useAuthStore((s) => s.logout);
   const clearMessages = useChatStore((s) => s.clearMessages);
   const { token: themeToken } = theme.useToken();
 
   useEffect(() => {
-    if (!token) {
+    if (hasHydrated && !token) {
       router.replace("/login");
     }
-  }, [token, router]);
+  }, [token, hasHydrated, router]);
 
-  if (!token) {
+  if (!hasHydrated || !token) {
     return (
       <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh" }}>
         <Spin size="large" />

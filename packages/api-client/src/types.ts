@@ -120,6 +120,7 @@ export interface Agent {
   workflow_json: Record<string, unknown>;
   status: string;
   published_version: number | null;
+  is_default?: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -129,6 +130,20 @@ export interface AgentCreate {
   description?: string;
   agent_type?: string;
   workflow_json: Record<string, unknown>;
+}
+
+export interface AgentVersion {
+  id: string;
+  agent_id: string;
+  version: number;
+  changelog: string | null;
+  created_by: string | null;
+  created_at: string;
+}
+
+export interface AgentVersionList {
+  items: AgentVersion[];
+  published_version: number | null;
 }
 
 /* ====== Prompt ====== */

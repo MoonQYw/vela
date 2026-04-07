@@ -39,16 +39,17 @@ export default function BuilderLayout({ children }: { children: React.ReactNode 
   const router = useRouter();
   const pathname = usePathname();
   const authToken = useAuthStore((s) => s.token);
+  const hasHydrated = useAuthStore((s) => s._hasHydrated);
   const logout = useAuthStore((s) => s.logout);
   const { token } = theme.useToken();
 
   useEffect(() => {
-    if (!authToken) {
+    if (hasHydrated && !authToken) {
       router.replace("/login");
     }
-  }, [authToken, router]);
+  }, [authToken, hasHydrated, router]);
 
-  if (!authToken) {
+  if (!hasHydrated || !authToken) {
     return (
       <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh" }}>
         <Spin size="large" />
