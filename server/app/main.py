@@ -6,6 +6,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 
 from app.config.settings import settings
+from app.core.observability.logging import setup_logging
+from app.core.observability.metrics import metrics_endpoint
+
+setup_logging()
 
 
 @asynccontextmanager
@@ -54,4 +58,36 @@ app.include_router(admin_router, prefix="/api/admin", tags=["admin"])
 
 @app.get("/health")
 async def health_check():
-    return {"status": "ok"}
+    """Deep health check — probes Postgres and Redis connectivity."""
+    checks: dict = {"status": "ok", "version": "0.1.0"}
+    overall_ok = True
+
+    # Postgres
+    try:
+        from sqlalchemy import text as sa_text
+        from app.database import engine as async_engine
+        async with async_engine.connect() as conn:
+            await conn.execute(sa_text("SELECT 1"))
+        checks["postgres"] = "ok"
+    except Exception as e:
+        checks["postgres"] = f"error: {e}"
+        overall_ok = False
+
+    # Redis
+    try:
+        import redis.asyncio as aioredis
+        r = aioredis.from_url(settings.REDIS_URL, decode_responses=True)
+        await r.ping()
+        await r.aclose()
+        checks["redis"] = "ok"
+    except Exception as e:
+        checks["redis"] = f"error: {e}"
+        overall_ok = False
+
+    if not overall_ok:
+        checks["status"] = "degraded"
+
+    return checks
+
+
+app.add_route("/metrics", metrics_endpoint)

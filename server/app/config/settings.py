@@ -40,6 +40,9 @@ class Settings(BaseSettings):
     EMBEDDING_MODEL: str = "BAAI/bge-m3"
     EMBEDDING_DIMENSION: int = 1024
 
+    # Reranker (optional cross-encoder model)
+    RERANKER_MODEL: str = ""
+
     # Rate Limiting
     RATE_LIMIT_RPM: int = 60
     RATE_LIMIT_TPM: int = 100000

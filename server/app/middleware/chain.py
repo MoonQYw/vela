@@ -13,7 +13,7 @@ import uuid
 
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.requests import Request
-from starlette.responses import Response
+from starlette.responses import Response, StreamingResponse
 from loguru import logger
 
 from app.middleware.input_guardrail import check_input_safety
@@ -44,7 +44,6 @@ class VelaMiddlewareChain(BaseHTTPMiddleware):
                 except ValueError:
                     pass
 
-            # Check input safety for chat/query endpoints
             if "/chat" in request.url.path or "/query" in request.url.path:
                 try:
                     body = await request.body()
@@ -83,13 +82,31 @@ class VelaMiddlewareChain(BaseHTTPMiddleware):
         # ⑧ Core business execution
         response = await call_next(request)
 
-        # ⑨ Output safety — check PII in non-streaming JSON responses
+        # ⑨ Output safety — scan non-streaming JSON responses for PII
         if (
             response.status_code == 200
-            and "text/event-stream" not in (response.headers.get("content-type") or "")
+            and isinstance(response, Response)
+            and not isinstance(response, StreamingResponse)
             and "application/json" in (response.headers.get("content-type") or "")
         ):
-            pass  # PII scanning on JSON responses is handled per-field in the pipeline
+            try:
+                body_bytes = b""
+                async for chunk in response.body_iterator:
+                    body_bytes += chunk if isinstance(chunk, bytes) else chunk.encode()
+
+                body_text = body_bytes.decode("utf-8", errors="replace")
+                is_safe, issues = check_output_safety(body_text)
+                if not is_safe:
+                    logger.warning(f"[{request_id}] PII detected in response: {issues}")
+
+                response = Response(
+                    content=body_bytes,
+                    status_code=response.status_code,
+                    headers=dict(response.headers),
+                    media_type=response.media_type,
+                )
+            except Exception as e:
+                logger.debug(f"[{request_id}] Output PII scan skipped: {e}")
 
         # ⑩ Audit & metering
         elapsed = round((time.time() - start) * 1000, 1)

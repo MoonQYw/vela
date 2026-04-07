@@ -8,10 +8,13 @@ __pycache__/
 *.egg-info/
 .env
 .env.local
+.env.production
 *.db
 .DS_Store
 .pytest_cache/
 .ruff_cache/
 htmlcov/
 .coverage
+coverage.xml
 *.log
+logs/
