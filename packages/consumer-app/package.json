@@ -13,7 +13,7 @@
     "@vela/ui": "workspace:*",
     "@vela/api-client": "workspace:*",
     "@tanstack/react-query": "^5.62.0",
-    "antd": "^5.22.0",
+    "antd": "^6.3.5",
     "@ant-design/icons": "^5.5.0",
     "@ant-design/nextjs-registry": "^1.0.0",
     "zustand": "^5.0.0",
