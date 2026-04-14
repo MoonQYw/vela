@@ -12,7 +12,7 @@
   "dependencies": {
     "@vela/ui": "workspace:*",
     "@vela/api-client": "workspace:*",
-    "@tanstack/react-query": "^5.62.0",
+    "@tanstack/react-query": "^5.99.0",
     "antd": "^5.22.0",
     "@ant-design/icons": "^5.5.0",
     "@ant-design/nextjs-registry": "^1.0.0",
