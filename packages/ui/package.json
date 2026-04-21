@@ -9,7 +9,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "antd": "^5.22.0",
+    "antd": "^6.3.5",
     "@ant-design/icons": "^5.5.0",
     "echarts": "^5.5.0",
     "echarts-for-react": "^3.0.2",
